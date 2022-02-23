@@ -2,6 +2,7 @@
 <details>
 <summary>Daily Scrum</summary>
 
+ - [월요일](https://github.com/HoonHaChoi/Bithumb_Market/wiki/1-주차-월요일-스크럼)
 
 </details>
 
