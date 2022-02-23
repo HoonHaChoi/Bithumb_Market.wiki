@@ -10,6 +10,6 @@
 ### 작업 내역
 <details>
 <summary>작업 내역</summary>
-
+ - [2202.02.23](https://github.com/HoonHaChoi/Bithumb_Market/wiki/2022.02.23-작업내역)
 
 </details>
