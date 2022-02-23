@@ -7,7 +7,7 @@
  - [수요일](https://github.com/HoonHaChoi/Bithumb_Market/wiki/1주차-수요일-스크럼)
  - [목요일](https://github.com/HoonHaChoi/Bithumb_Market/wiki/1주차-목요일-스크럼)
  - [금요일](https://github.com/HoonHaChoi/Bithumb_Market/wiki/1주차-금요일-스크럼)
- - [토요일](https://github.com/HoonHaChoi/Bithumb_Market/wiki/1주차-수요일-스크럼)
+ - [토요일](https://github.com/HoonHaChoi/Bithumb_Market/wiki/1주차-토요일-스크럼)
 
 </details>
 
