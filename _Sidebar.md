@@ -10,9 +10,8 @@
 
 </details>
 
-
-<summary>2주차 Daily Scrum</summary>
 <details>
+<summary>2주차 Daily Scrum</summary>
 
  - [월요일](https://github.com/HoonHaChoi/Bithumb_Market/wiki/2주차-월요일-스크럼)
  - [화요일](https://github.com/HoonHaChoi/Bithumb_Market/wiki/2주차-화요일-스크럼)
