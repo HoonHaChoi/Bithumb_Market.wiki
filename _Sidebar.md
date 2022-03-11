@@ -50,7 +50,7 @@
 - [2022.03.07](https://github.com/HoonHaChoi/Bithumb_Market/wiki/2022.03.07-작업내역)
 - [2022.03.08](https://github.com/HoonHaChoi/Bithumb_Market/wiki/2022.03.08-작업내역)
 - [2022.03.09](https://github.com/HoonHaChoi/Bithumb_Market/wiki/2022.03.09-작업내역)
-- [2022.03.09](https://github.com/HoonHaChoi/Bithumb_Market/wiki/2022.03.09-작업내역)
-- [2022.03.10](https://github.com/HoonHaChoi/Bithumb_Market/wiki/2022.03.11-작업내역)
+- [2022.03.10](https://github.com/HoonHaChoi/Bithumb_Market/wiki/2022.03.10-작업내역)
+- [2022.03.11](https://github.com/HoonHaChoi/Bithumb_Market/wiki/2022.03.11-작업내역)
 
 </details>
