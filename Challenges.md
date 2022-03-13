@@ -39,7 +39,7 @@
 
 ## Main
 > 코인 목록을 구현하며 발생한 이슈와 고민
-### 1. Tickers REST API 디코딩 이슈
+### 💡 Ticker REST API 디코딩 이슈
 
 ```
  "data": {
@@ -75,6 +75,21 @@ for symbol in symbols {
 ```
 
 직렬화를 통해 [String: Any] 타입으로 변경 후 String 키를 활용해 Any 타입의 값을 Decoding 방식으로 코인 목록에 대한 데이터 처리를 해결했습니다
+
+### 💡 목록, 관심 테이블 리로드 이슈
+<img width="1000" alt="스크린샷 2022-03-13 오후 4 31 32" src="https://user-images.githubusercontent.com/33626693/158049938-0b5a25ad-4b49-44a7-b2c1-68e99ae13990.png">
+
+관심과 목록 클릭시 ViewModel isFilter 프로퍼티가 값이 변경이 되면서 테이블뷰가 리로드되며 필터Items으로 테이블 셀을 변경합니다.
+
+문제는 관심 -> 목록 또는 목록 -> 관심  탭 클릭시   테이블뷰 리로드가 완료되기 전에 소켓데이터 들어온 Index가 reloadRows를 호출하게 됨으로 아래가 같은 에러를 발생 시키는 이슈가 있었습니다.
+
+```
+invalid update: invalid number of rows in section 0. The number of rows contained in an existing section after the update (192) must be equal to the number of rows contained in that section before the update
+```
+
+reloadData 과정중에 reloadRows 호출 되어 TableView의 상태가 이전 데이터 수와 맞지 않아 에러를 발생시키게 되었습니다.
+실시간 변경되는 UI에 reloadRows는 에러를 쉽게 발생시킨다는 것을 알게되었고 reloadData, reloadRows 대신에 DiffableDataSoure 사용해 UI 상태를 간단하고 효율적인 방식으로 관리 되도록 처리하도록 변경하여 문제를 해결 할 수 있었습니다.
+
 
 ## Graph
 > 그래프를 그릴 때 발생한 이슈와 고민
