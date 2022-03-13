@@ -37,6 +37,44 @@
 
 <br/>
 
+## Main
+
+### 1. Tickers REST API 디코딩 이슈
+
+```json
+ "data": {
+        "BTC": {
+            "opening_price": "46471000",
+            ..
+        },
+        "ETH": {
+            "opening_price": "3219000",
+             ..
+        },
+        "LTC": {
+            "opening_price": "130000",
+            ..
+```
+
+REST API Ticker Json data Key가 코인명으로 되어있어 Codable을 사용하기 어려웠습니다. Codable이 아닌 JSONSeriailization을 활용해 데이터를 변환 하여 진행을 했었습니다
+
+```swift
+guard let serializeData = try? JSONSerialization.jsonObject(with: data, options: []) as? [String: Any],
+              let bithumbData = serializeData["data"] as? [String: Any] else {
+            return .failure(.failureDecode)
+ }
+
+let symbols = bithumbData.keys.filter { $0 != "date" }        
+for symbol in symbols {
+	guard let data = try? JSONSerialization.data(withJSONObject: bithumbData[symbol] ?? [], options: []) else {
+            return .failure(.failureDecode)
+        }
+	let result: Result<Market, HTTPError> = decode(data: data)
+    ....
+```
+
+직렬화를 통해 [String: Any] 타입으로 변경 후 String 키를 활용해 Any 타입의 값을 Decoding 방식으로 코인 목록에 대한 데이터 처리를 해결했습니다
+
 ## Graph
 > 그래프를 그릴 때 발생한 이슈와 고민
 
