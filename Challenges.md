@@ -4,20 +4,35 @@
 <br/>
 
 [Graph](#graph-)   
-  1. 그래프가 일직선이 되는 이슈
-  2. cpu 사용량 100%
-  3. 터치시 금액 표시
-  4. 날짜, 가격 텍스트가 잘리는 이슈
+
+  💡 그래프가 일직선이 되는 이슈
+
+  💡 cpu 사용량 100%
+
+  💡 터치시 금액 표시
+
+  💡 날짜, 가격 텍스트가 잘리는 이슈
 
 [Transaction](#transaction-)   
-  1. 테이블뷰 업데이트
+
+  💡 테이블뷰 업데이트
+
+[Orderbook](#orderbook-)
+
+  💡 Socket 통신으로 인한 데이터 업데이트
+
+  💡 테이블뷰 업데이트
+
+[Dependency Injection](dependency-)
+
+  💡 Pure DI 사용
 
 <br/>
 
 ## Graph
 > 그래프를 그릴 때 발생한 이슈와 고민
 
-### 1. 그래프가 일직선이 되는 이슈 
+### 💡 그래프가 일직선이 되는 이슈 
 
 <img width="200" alt="image" src="https://user-images.githubusercontent.com/39071796/158024524-795e9812-622c-41f3-9041-24672ae5c80c.png">
  
@@ -29,7 +44,7 @@
 먼저 스크롤뷰에 그래프의 크기를 키워서 그려주었는데, 그래도 여전히 데이터가 많아 변동 폭이 현저히 작았습니다.   
 그래서 지금 보이는 화면에 있는 데이터의 최고가와 최저가를 기준으로 스케일을 조정해주도록 하였습니다.
 
-```
+```swift
 // 예시
 let boundMinX = self.scrollView.bounds.minX
 let boundMaxX = self.scrollView.bounds.maxX
@@ -38,7 +53,7 @@ let boundMaxX = self.scrollView.bounds.maxX
 뷰의 `bounds.minX` `bounds.maxX` 로 현재 보고있는 화면의 시작과 끝의 x값을 가져왔습니다.
 
 
-```
+```swift
 // 예시
 let offsetX = frame.width / dataList.Count 
 let start = boundMinX / offsetX
@@ -59,14 +74,14 @@ let currentY = dataList.map{(maxprice - $0) / scale}
 
 <br/>
 
-### 2. 스크롤시 그래프를 스케일에 따라 다시 그려줄 때 CPU 사용량이 100%가 되는 이슈
+### 💡 스크롤시 그래프를 스케일에 따라 다시 그려줄 때 CPU 사용량이 100%가 되는 이슈
 
 그래프의 데이터가 대략 5000개이고 그에 따른 `subLayer`가 대략 10000개 정도로 스크롤 시에 그래프를 다시 그려줄때    
 10000개의 레이어를 다시 그려줌으로써 CPU 사용량이 100%가 되고 버벅이는 이슈가 발생했습니다.
 
 이 부분도 위와 동일하게 지금 보고있는 데이터만 다시 스케일을 조정해서 그려주도록 했습니다.
 
-```
+```swift
 // 예시
 let start = boundMinX / offsetX
 let end = boundMaxX / offsetX
@@ -81,12 +96,12 @@ for i in start...end {
 
 <br/>
 
-### 3. Touch 이벤트를 받았을 때 날짜와 금액 표시하기
+### 💡 Touch 이벤트를 받았을 때 날짜와 금액 표시하기
 
 Touch 이벤트를 받았을 때 기존에 보이던 최고, 최저가를 없애고 touch 한 x값에 따른 정보를 표시하고    
 터치를 끝냈을 때 다시 최저, 최고가를 보여줘야 하는 방법에 대해 고민했습니다.
 
-```
+```swift
 // 예시 
     private func show(touches: Set<UITouch>) {
         if let touch = touches.first {
@@ -104,7 +119,7 @@ Touch 이벤트를 받았을 때 기존에 보이던 최고, 최저가를 없애
 
 그리고 touch를 끝냈을 때 위에서 추가한 sublayer를 제거해주기 위한 메서드를 생성했습니다.
 
-```
+```swift
     private func remove() {
         if let count = layer.sublayers?.count {
             for _ in layerCount - 2..<count {
@@ -118,7 +133,7 @@ Touch 이벤트를 받았을 때 기존에 보이던 최고, 최저가를 없애
 클릭 시 최저, 최고 레이어만 제거하기 때문에 -2를 해주었습니다.    
 
 그리고 이제 touch이벤트에 따라 위의 메서드들을 호출해주었습니다. 
-```
+```swift
 // 예시
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         remove()
@@ -141,11 +156,11 @@ touch를 시작했을때 `remove()`를 해 기존 상태로 먼저 돌린 다음
 
 <br/> 
 
-### 4. 정보를 표시하는 TextLayer가 화면 밖으로 잘리는 이슈 
+### 💡 정보를 표시하는 TextLayer가 화면 밖으로 잘리는 이슈 
 
 touch 시 x 값을 받아와 x, y의 위치에 TextLayer를 그려주는데 정보가 화면 밖으로 나가는 이슈가 발생했습니다.
 
-```
+```swift
    private func checkX(x: CGFloat) -> CGFloat {
         switch x {
         case (boundMaxX - 55)...:
@@ -159,7 +174,7 @@ touch 시 x 값을 받아와 x, y의 위치에 TextLayer를 그려주는데 정�
 ```
 x 값이 화면 왼쪽의 + 55보다 작거나, 화면 오른쪽의 - 55 보다 크면 각 해당하는 x값을 돌려주도록 checkX 메서드를 생성했습니다.
 
-```
+```swift
 // 예시
     private func drawStick(...) {
         let x = checkStick(x: x) // x값 체크 
@@ -183,7 +198,7 @@ x 값이 화면 왼쪽의 + 55보다 작거나, 화면 오른쪽의 - 55 보다 
 ## Transaction
 > 체결내역창의 테이블 업데이트에 대한 고민
 
-## 1. 테이블뷰 업데이트
+### 💡 테이블뷰 업데이트
 
 RestAPI로 20개의 데이터(시간순)를 받아와서 테이블뷰에 표시한 후   
 소켓연결로 데이터를 하나씩 0번째 index에 추가하는 과정에서의 고민입니다.     
@@ -197,7 +212,7 @@ RestAPI로 20개의 데이터(시간순)를 받아와서 테이블뷰에 표시�
 
 그래서 `테이블뷰가 리스트를 뒤에서부터 읽고 보여주면 어떨까` 라고 생각하게 되었습니다.   
 
-```
+```swift
 // 예시
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         guard let cell = tableView.dequeueReusableCell(...) else { return}
@@ -210,4 +225,65 @@ RestAPI로 20개의 데이터(시간순)를 받아와서 테이블뷰에 표시�
 그리고 테이블 뷰에 ` self?.tableView.insertRows(at: [IndexPath(row: 0, section: 0)], with: .none)`로   
 0번째 Index에 마지막 데이터를 추가해주어서 테이블뷰 전체 Reload()도 하지 않게 되었습니다.    
 
+<br/>
 
+## Orderbook
+
+### 💡 Socket 통신으로 인한 데이터 업데이트
+
+실시간으로 받는 호가 데이터를 기존 데이터와 비교하여 새로운 가격일 경우 추가하고 같은 가격의 경우 데이터를 삭제하고 잔량이 0이 아니면 데이터를 추가하는 방법으로 로직을 구현해야한다고 생각하였습니다.
+swift에서 기본으로 제공하는 `.firstIndex(where:)`, `.contains()` 함수를 같은 전체 탐색 관련 함수로 작성하였는데, 사실상 좋은 효율성의 메소드는 아니라고 생각이 들기도 하는 반면, 만약 조금 더 효율성을 올리고자 하여 메소드를 작성한다면 가독성 측면에서 포기해야했기에, 고민을 하게 되었습니다.
+
+
+**swift에서 기본으로 제공하는 .firstIndex(where:), .contains() 사용:**
+> 60개 가량의 데이터를 다루는데 있어서 알고리즘이 많이 중요할까 라는 의문이 들었습니다. 팀프로젝트에 있어서 이정도 수의 데이터를 다루는 데 있어서는 알고리즘 보다 가독성을 조금 더 중시하는게 좋을 것이라 판단하여 전체 탐색을 통한 호가 정보 데이터를 업데이트하는 방향으로 메소드를 작성했습니다.
+
+<br/>
+
+### 💡 테이블뷰 업데이트
+실시간으로 호가 정보가 업데이트 할 경우마다 table view를 reload할 경우 비효율적일 수도 있다 생각하여, 더 좋은 방법이 있을까 고려해봤습니다. Diffable Datasource와 변경된 cell마다 업데이트하는 방법으로 고려해봤는데, 결국 기존에 작성했던 방법인 TableView를 reload하는 방식으로 진행했습니다. 
+ 
+> **Diffable Datasource 사용:** Diffable Datasource를 사용하여 reload시 애니메이션 문제 해결을 동시에 잡고자 하였습니다. 하지만, 호가의 전체 잔량의 비율을 가지고 있었기 때문에 새로운 거래가 업데이트 할 경우마다, 거의 30개 데이터 모두 변경이 일어나기 때문에 Diffable DataSource 사용시 스크롤이 최상단으로 가는 문제정이 발생했습니다.
+ 
+> **cell reload:** 이 방법 역시 새로운 거래가 업데이트 할 경우마다, 거의 30개 데이터 모두 변경이 일어나기 때문에 오히려 전체 reload 할 경우마다 celㅣ의 비교연산을 하는 과정이 한번 더 들어가는 것이 그렇게 효율적이지 않다고 생각하여 이 방법 역시 포기하였습니다.
+ 
+다시 고민해본 결과 tableView 의 60개의 cell정도를 reload하는 정도는 크게 효율성을 고려해야 할까라는 의문을 가지게 되어서 tableview reload를 다시 사용하기로 하였습니다.
+
+<br/>
+
+## Dependency Injection
+### 💡 Pure DI 사용
+테스트가 가능한 코드를 작성을 목표로, 객체간 결합을 나추기 위해 의존성 주입으로 Pure DI로 사용하고자 하였습니다.
+
+ViewModel과 ViewController의 결합도를 나추는 것이었는데, handler를 사용하여 아래와 같이 ViewController와 ViewModel의 결합을 나추는 방법으로 하기로 결정하였습니다.
+```swift
+struct AppDependency {
+
+    func initialMainViewController() -> MainViewController {
+        mainViewController.updateData = mainViewModel.update
+        mainViewModel.uiHandler = mainViewController.updateUI
+    }
+
+}
+
+final class MainViewController: UIViewController {
+
+    var updateData: (() -> Void)
+    
+    lazy var updateUI = { [weak self] _ in
+        ...
+    }
+    
+}
+
+final class MainViewModel {
+ 
+    var uiHandler: (() -> Void)?
+
+    func update() {
+        ...
+    }
+
+}
+
+```
