@@ -56,7 +56,8 @@
             ..
 ```
 
-REST API Ticker Json data Key가 코인명으로 되어있어 Codable을 사용하기 어려웠습니다. Codable이 아닌 JSONSeriailization을 활용해 데이터를 변환 하여 진행을 했었습니다
+REST API Ticker Json data Key가 코인명으로 되어있어 Codable을 사용하기 어려웠습니다.
+Codable이 아닌 JSONSeriailization을 활용해 데이터를 변환 하여 진행을 했었습니다
 
 ```swift
 guard let serializeData = try? JSONSerialization.jsonObject(with: data, options: []) as? [String: Any],
