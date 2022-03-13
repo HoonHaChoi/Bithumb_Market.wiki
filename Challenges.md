@@ -88,7 +88,9 @@ invalid update: invalid number of rows in section 0. The number of rows containe
 ```
 
 reloadData 과정중에 reloadRows 호출 되어 TableView의 상태가 이전 데이터 수와 맞지 않아 에러를 발생시키게 되었습니다.
+
 실시간 변경되는 UI에 reloadRows는 에러를 쉽게 발생시킨다는 것을 알게되었고 
+
 reloadData, reloadRows 대신에 DiffableDataSoure 사용해 UI 상태를 간단하고 효율적인 방식으로 관리 되도록 처리하도록 변경하여 문제를 해결 할 수 있었습니다.
 
 
