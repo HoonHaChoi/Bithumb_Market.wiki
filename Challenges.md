@@ -3,6 +3,12 @@
 
 <br/>
 
+[Main](#Main~)  
+
+ 💡 Ticker REST API 디코딩 이슈
+
+ 💡 목록, 관심 테이블 리로드 이슈
+
 [Graph](#graph-)   
 
   💡 그래프가 일직선이 되는 이슈
@@ -12,6 +18,8 @@
   💡 터치시 금액 표시
 
   💡 날짜, 가격 텍스트가 잘리는 이슈
+
+  💡 그래프 데이터 정책
 
 [Transaction](#transaction-)   
 
