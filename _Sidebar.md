@@ -1,4 +1,3 @@
-### Daily Scrum
 
 ### 작업 내역
 <details>
