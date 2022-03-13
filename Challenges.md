@@ -76,6 +76,8 @@ for symbol in symbols {
 
 직렬화를 통해 [String: Any] 타입으로 변경 후 String 키를 활용해 Any 타입의 값을 Decoding 방식으로 코인 목록에 대한 데이터 처리를 해결했습니다
 
+<br/>
+
 ### 💡 목록, 관심 테이블 리로드 이슈
 <img width="1000" alt="스크린샷 2022-03-13 오후 4 31 32" src="https://user-images.githubusercontent.com/33626693/158049938-0b5a25ad-4b49-44a7-b2c1-68e99ae13990.png">
 
@@ -259,6 +261,7 @@ x 값이 화면 왼쪽의 + 55보다 작거나, 화면 오른쪽의 - 55 보다 
 ```
 이 checkX()를 text나 stick을 그려줄 때 항상 호출하여 x값을 확인하고 올바른 위치를 돌려줄 수 있게 처리하였습니다.   
 만약 x 값이 0일 경우 Text는 55의 위치에 그려집니다.
+
 <br/>
 
 ### 💡 그래프 데이터 관리 정책
