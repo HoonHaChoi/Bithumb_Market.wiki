@@ -41,7 +41,7 @@
 
 ### 1. Tickers REST API 디코딩 이슈
 
-```json
+```
  "data": {
         "BTC": {
             "opening_price": "46471000",
